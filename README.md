@@ -1,22 +1,19 @@
-# ShortStop
+# ShortStop 2.0
 
-## Run it
-1. Install Android Studio, then File > Open > this `ShortStop` folder.
-2. Wait for Gradle sync (needs internet the first time).
-3. On your phone enable Developer options > USB debugging, connect it, press Run.
-4. In the app tap **Turn protection on** and enable ShortStop.
-   If Android says "Restricted setting": Settings > Apps > ShortStop > menu > Allow restricted settings.
+Counts YouTube Shorts, Instagram Reels and Stories. Long YouTube videos are ignored.
 
-## Test
-Set the limit to 5, open YouTube Shorts and swipe. Check warnings, blocking and history.
+## Update
+Upload these files over the old ones on GitHub, wait for the green tick in Actions,
+download the APK. Uninstall the old app first (each build is signed with a new debug key).
 
-## If videos are not counted
-YouTube/Instagram may have renamed the screen IDs. Use Android Studio's
-`uiautomatorviewer` or `adb shell uiautomator dump` while on Shorts, find the
-scrolling container's resource-id, and update `pagers` in LimiterService.kt.
+## Setup order
+1. Install, open, Turn protection on.
+2. Allow Autostart and high background power consumption.
+3. Test counting.
+4. Only then turn on Strict mode.
 
 ## Limits
-- The user can still disable the service, uninstall or clear app data.
-- After a phone restart the 24h timer relies on the phone clock.
-- Browser, TikTok-style and other apps are not covered.
-- Google Play restricts accessibility service use; read the policy before publishing.
+- Strict mode emergency exit: Safe Mode, or request an unlock in the app.
+- The phone can still force-stop services; browsers and other apps are not covered.
+- Story and Reel detection depends on Instagram's internal IDs. If it fails,
+  open the story, then use "Share screen report".

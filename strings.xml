@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ShortStop</string>
+    <string name="service_description">Counts YouTube Shorts, Instagram Reels and Stories and blocks them after your daily limit. It reads screen structure in YouTube, Instagram and phone settings/uninstall screens (for Strict Mode). Data stays on this phone.</string>
+</resources>
