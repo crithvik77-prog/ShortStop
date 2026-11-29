@@ -12,8 +12,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle assembleDebug
+      - run: unzip -q "$(ls ShortStop-v2*.zip | head -1)" -d v2
+      - run: gradle -p v2/ShortStop assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: ShortStop-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ShortStop-NEW
+          path: v2/ShortStop/app/build/outputs/apk/debug/app-debug.apk
